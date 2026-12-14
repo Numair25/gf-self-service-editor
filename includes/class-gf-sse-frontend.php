@@ -58,12 +58,12 @@ class GF_SSE_Frontend {
 		}
 
 		if ( ! $profile || empty( $profile['is_active'] ) ) {
-			return '<div class="gf-sse-wrap"><div class="gf-sse-alert gf-sse-alert-error">' . esc_html__( 'This self-service edit form is not configured or currently inactive.', 'gf-self-service-editor' ) . '</div></div>';
+			return '<div class="gf-sse-wrap"><div class="gf-sse-alert gf-sse-alert-error">' . esc_html__( 'This self-service edit form is not configured or currently inactive.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) . '</div></div>';
 		}
 
 		$form = GFAPI::get_form( absint( $profile['form_id'] ) );
 		if ( ! $form || is_wp_error( $form ) ) {
-			return '<div class="gf-sse-wrap"><div class="gf-sse-alert gf-sse-alert-error">' . esc_html__( 'Target Gravity Form could not be loaded.', 'gf-self-service-editor' ) . '</div></div>';
+			return '<div class="gf-sse-wrap"><div class="gf-sse-alert gf-sse-alert-error">' . esc_html__( 'Target Gravity Form could not be loaded.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) . '</div></div>';
 		}
 
 		wp_enqueue_style( 'gf-sse-frontend' );
@@ -146,7 +146,7 @@ class GF_SSE_Frontend {
 
 			<div class="gf-sse-actions">
 				<button type="submit" class="gf-sse-btn gf-sse-btn-primary">
-					<?php echo esc_html( $profile['lookup_btn'] ? $profile['lookup_btn'] : __( 'Find My Entry', 'gf-self-service-editor' ) ); ?>
+					<?php echo esc_html( $profile['lookup_btn'] ? $profile['lookup_btn'] : __( 'Find My Entry', 'entrypass-self-service-entry-editor-for-gravity-forms' ) ); ?>
 				</button>
 			</div>
 		</form>
@@ -158,18 +158,18 @@ class GF_SSE_Frontend {
 	 */
 	private function process_lookup_step( $profile, $form ) {
 		if ( ! isset( $_POST['gf_sse_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['gf_sse_nonce'] ) ), 'gf_sse_lookup_' . $profile['id'] ) ) {
-			$this->render_lookup_form( $profile, $form, __( 'Security check failed. Please refresh and try again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Security check failed. Please refresh and try again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 
 		if ( $this->is_rate_limited() ) {
-			$this->render_lookup_form( $profile, $form, __( 'Too many lookup attempts. Please wait a few minutes and try again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Too many lookup attempts. Please wait a few minutes and try again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 
 		$raw_match = isset( $_POST['gf_sse_match'] ) && is_array( $_POST['gf_sse_match'] ) ? wp_unslash( $_POST['gf_sse_match'] ) : array();
 		if ( empty( $profile['match_field_ids'] ) ) {
-			$this->render_lookup_form( $profile, $form, __( 'No verification fields are configured for this form.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'No verification fields are configured for this form.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 
@@ -178,7 +178,7 @@ class GF_SSE_Frontend {
 		foreach ( $profile['match_field_ids'] as $fid ) {
 			$val = isset( $raw_match[ $fid ] ) ? trim( sanitize_text_field( (string) $raw_match[ $fid ] ) ) : '';
 			if ( '' === $val ) {
-				$this->render_lookup_form( $profile, $form, __( 'Please fill in all verification fields.', 'gf-self-service-editor' ) );
+				$this->render_lookup_form( $profile, $form, __( 'Please fill in all verification fields.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 				return;
 			}
 			$provided[ $fid ] = $val;
@@ -187,7 +187,7 @@ class GF_SSE_Frontend {
 		$matches = $this->find_matching_entries( $form, $fields_by_id, $provided );
 		if ( empty( $matches ) ) {
 			$this->record_failed_attempt();
-			$this->render_lookup_form( $profile, $form, __( 'No matching entry was found. Please verify your entered details and try again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'No matching entry was found. Please verify your entered details and try again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 
@@ -214,7 +214,7 @@ class GF_SSE_Frontend {
 			$tokens[ $entry['id'] ] = $this->issue_edit_token( $profile['id'], $form['id'], $entry['id'] );
 		}
 		?>
-		<p class="gf-sse-intro"><?php esc_html_e( 'Multiple entries matched your details. Please select the one you want to view or edit:', 'gf-self-service-editor' ); ?></p>
+		<p class="gf-sse-intro"><?php esc_html_e( 'Multiple entries matched your details. Please select the one you want to view or edit:', 'entrypass-self-service-entry-editor-for-gravity-forms' ); ?></p>
 		<form method="post" class="gf-sse-form">
 			<input type="hidden" name="gf_sse_step" value="select_entry">
 			<input type="hidden" name="gf_sse_profile_id" value="<?php echo esc_attr( $profile['id'] ); ?>">
@@ -243,7 +243,7 @@ class GF_SSE_Frontend {
 				<?php endforeach; ?>
 			</div>
 			<div class="gf-sse-actions">
-				<button type="submit" class="gf-sse-btn gf-sse-btn-primary"><?php esc_html_e( 'Continue to Edit', 'gf-self-service-editor' ); ?></button>
+				<button type="submit" class="gf-sse-btn gf-sse-btn-primary"><?php esc_html_e( 'Continue to Edit', 'entrypass-self-service-entry-editor-for-gravity-forms' ); ?></button>
 			</div>
 		</form>
 		<?php
@@ -254,18 +254,18 @@ class GF_SSE_Frontend {
 	 */
 	private function process_select_entry_step( $profile, $form ) {
 		if ( ! isset( $_POST['gf_sse_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['gf_sse_nonce'] ) ), 'gf_sse_select_' . $profile['id'] ) ) {
-			$this->render_lookup_form( $profile, $form, __( 'Session expired. Please look up your entry again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Session expired. Please look up your entry again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 		$token = isset( $_POST['gf_sse_token'] ) ? sanitize_text_field( wp_unslash( $_POST['gf_sse_token'] ) ) : '';
 		$claim = $this->verify_edit_token( $token, $profile['id'], $form['id'] );
 		if ( ! $claim ) {
-			$this->render_lookup_form( $profile, $form, __( 'Session expired. Please look up your entry again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Session expired. Please look up your entry again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 		$entry = GFAPI::get_entry( $claim['entry_id'] );
 		if ( ! $entry || is_wp_error( $entry ) ) {
-			$this->render_lookup_form( $profile, $form, __( 'Entry could not be loaded.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Entry could not be loaded.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 		if ( ! empty( $profile['show_preview_first'] ) ) {
@@ -280,18 +280,18 @@ class GF_SSE_Frontend {
 	 */
 	private function process_enter_edit_step( $profile, $form ) {
 		if ( ! isset( $_POST['gf_sse_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['gf_sse_nonce'] ) ), 'gf_sse_enter_edit_' . $profile['id'] ) ) {
-			$this->render_lookup_form( $profile, $form, __( 'Session expired. Please look up your entry again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Session expired. Please look up your entry again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 		$token = isset( $_POST['gf_sse_token'] ) ? sanitize_text_field( wp_unslash( $_POST['gf_sse_token'] ) ) : '';
 		$claim = $this->verify_edit_token( $token, $profile['id'], $form['id'] );
 		if ( ! $claim ) {
-			$this->render_lookup_form( $profile, $form, __( 'Session expired. Please look up your entry again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Session expired. Please look up your entry again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 		$entry = GFAPI::get_entry( $claim['entry_id'] );
 		if ( ! $entry || is_wp_error( $entry ) ) {
-			$this->render_lookup_form( $profile, $form, __( 'Entry could not be loaded.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Entry could not be loaded.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 		$this->render_edit_form( $profile, $form, $entry, $token );
@@ -307,13 +307,13 @@ class GF_SSE_Frontend {
 		$has_preview = ! empty( $profile['show_preview_first'] );
 		$steps       = $has_preview
 			? array(
-				1 => __( '1. Verify Identity', 'gf-self-service-editor' ),
-				2 => __( '2. Review & Download', 'gf-self-service-editor' ),
-				3 => __( '3. Edit & Resubmit', 'gf-self-service-editor' ),
+				1 => __( '1. Verify Identity', 'entrypass-self-service-entry-editor-for-gravity-forms' ),
+				2 => __( '2. Review & Download', 'entrypass-self-service-entry-editor-for-gravity-forms' ),
+				3 => __( '3. Edit & Resubmit', 'entrypass-self-service-entry-editor-for-gravity-forms' ),
 			)
 			: array(
-				1 => __( '1. Verify Identity', 'gf-self-service-editor' ),
-				2 => __( '2. Edit & Resubmit', 'gf-self-service-editor' ),
+				1 => __( '1. Verify Identity', 'entrypass-self-service-entry-editor-for-gravity-forms' ),
+				2 => __( '2. Edit & Resubmit', 'entrypass-self-service-entry-editor-for-gravity-forms' ),
 			);
 		echo '<div class="gf-sse-steps">';
 		foreach ( $steps as $num => $label ) {
@@ -354,8 +354,8 @@ class GF_SSE_Frontend {
 		}
 		echo '<div class="gf-sse-entry-badge">' . esc_html( implode( '  |  ', $locked_summary ) ) . '</div>';
 		$preview_intro = '' !== $pdf_url
-			? __( 'Here are your currently submitted details. You can download your PDF below or click to edit your details.', 'gf-self-service-editor' )
-			: __( 'Here are your currently submitted details. Review your information below or click to edit your details.', 'gf-self-service-editor' );
+			? __( 'Here are your currently submitted details. You can download your PDF below or click to edit your details.', 'entrypass-self-service-entry-editor-for-gravity-forms' )
+			: __( 'Here are your currently submitted details. Review your information below or click to edit your details.', 'entrypass-self-service-entry-editor-for-gravity-forms' );
 		echo '<p class="gf-sse-intro">' . esc_html( $preview_intro ) . '</p>';
 
 		echo '<div class="gf-sse-summary-grid">';
@@ -393,8 +393,8 @@ class GF_SSE_Frontend {
 		}
 		echo '</div>';
 
-		$edit_btn_text     = ! empty( $profile['edit_btn'] ) ? $profile['edit_btn'] : __( 'Edit Details', 'gf-self-service-editor' );
-		$download_btn_text = ! empty( $profile['download_btn'] ) ? $profile['download_btn'] : __( 'Download PDF', 'gf-self-service-editor' );
+		$edit_btn_text     = ! empty( $profile['edit_btn'] ) ? $profile['edit_btn'] : __( 'Edit Details', 'entrypass-self-service-entry-editor-for-gravity-forms' );
+		$download_btn_text = ! empty( $profile['download_btn'] ) ? $profile['download_btn'] : __( 'Download PDF', 'entrypass-self-service-entry-editor-for-gravity-forms' );
 		?>
 		<div class="gf-sse-actions gf-sse-actions-row">
 			<?php if ( '' !== $pdf_url ) : ?>
@@ -414,7 +414,7 @@ class GF_SSE_Frontend {
 			</form>
 
 			<a href="<?php echo esc_url( get_permalink() ); ?>" class="gf-sse-btn gf-sse-btn-ghost">
-				<?php esc_html_e( 'Search Another', 'gf-self-service-editor' ); ?>
+				<?php esc_html_e( 'Search Another', 'entrypass-self-service-entry-editor-for-gravity-forms' ); ?>
 			</a>
 		</div>
 		<?php
@@ -462,7 +462,7 @@ class GF_SSE_Frontend {
 
 			<div class="gf-sse-actions">
 				<button type="submit" class="gf-sse-btn gf-sse-btn-primary">
-					<?php echo esc_html( $profile['save_btn'] ? $profile['save_btn'] : __( 'Save & Resubmit', 'gf-self-service-editor' ) ); ?>
+					<?php echo esc_html( $profile['save_btn'] ? $profile['save_btn'] : __( 'Save & Resubmit', 'entrypass-self-service-entry-editor-for-gravity-forms' ) ); ?>
 				</button>
 			</div>
 		</form>
@@ -473,9 +473,8 @@ class GF_SSE_Frontend {
 	 * Render a single editable Gravity Forms field.
 	 */
 	private function render_editable_field( $field, $entry, $posted_values ) {
-		$fid       = (string) $field->id;
-		$cl_attr   = ! empty( $field->conditionalLogic ) ? wp_json_encode( $field->conditionalLogic ) : '';
-		$req_badge = ! empty( $field->isRequired ) ? ' <span class="gf-sse-req">*</span>' : '';
+		$fid     = (string) $field->id;
+		$cl_attr = ! empty( $field->conditionalLogic ) ? wp_json_encode( $field->conditionalLogic ) : '';
 
 		echo '<div class="gf-sse-field" data-field-id="' . esc_attr( $fid ) . '" data-field-type="' . esc_attr( $field->type ) . '"';
 		if ( '' !== $cl_attr ) {
@@ -483,7 +482,7 @@ class GF_SSE_Frontend {
 		}
 		echo '>';
 
-		echo '<label class="gf-sse-label" for="gf_sse_f_' . esc_attr( $fid ) . '">' . esc_html( $field->label ) . $req_badge . '</label>';
+		echo '<label class="gf-sse-label" for="gf_sse_f_' . esc_attr( $fid ) . '">' . esc_html( $field->label ) . ( ! empty( $field->isRequired ) ? ' <span class="gf-sse-req">*</span>' : '' ) . '</label>';
 
 		if ( 'chainedselect' === $field->type ) {
 			$this->render_chainedselect_field( $field, $entry, $posted_values );
@@ -492,7 +491,7 @@ class GF_SSE_Frontend {
 				? (string) $posted_values[ $fid ]
 				: ( isset( $entry[ $fid ] ) ? (string) $entry[ $fid ] : '' );
 			echo '<select id="gf_sse_f_' . esc_attr( $fid ) . '" name="gf_sse_fields[' . esc_attr( $fid ) . ']" class="gf-sse-input gf-sse-watch" ' . ( ! empty( $field->isRequired ) ? 'required' : '' ) . '>';
-			echo '<option value="">' . esc_html__( '— Select —', 'gf-self-service-editor' ) . '</option>';
+			echo '<option value="">' . esc_html__( '— Select —', 'entrypass-self-service-entry-editor-for-gravity-forms' ) . '</option>';
 			if ( ! empty( $field->choices ) && is_array( $field->choices ) ) {
 				foreach ( $field->choices as $choice ) {
 					$val  = isset( $choice['value'] ) ? (string) $choice['value'] : (string) $choice['text'];
@@ -559,20 +558,20 @@ class GF_SSE_Frontend {
 	 */
 	private function process_save_step( $profile, $form ) {
 		if ( ! isset( $_POST['gf_sse_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['gf_sse_nonce'] ) ), 'gf_sse_save_' . $profile['id'] ) ) {
-			$this->render_lookup_form( $profile, $form, __( 'Security check failed. Please look up your entry again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Security check failed. Please look up your entry again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 
 		$token = isset( $_POST['gf_sse_token'] ) ? sanitize_text_field( wp_unslash( $_POST['gf_sse_token'] ) ) : '';
 		$claim = $this->verify_edit_token( $token, $profile['id'], $form['id'] );
 		if ( ! $claim ) {
-			$this->render_lookup_form( $profile, $form, __( 'Your edit session expired. Please look up your entry again.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Your edit session expired. Please look up your entry again.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 
 		$entry = GFAPI::get_entry( $claim['entry_id'] );
 		if ( ! $entry || is_wp_error( $entry ) ) {
-			$this->render_lookup_form( $profile, $form, __( 'Entry could not be loaded.', 'gf-self-service-editor' ) );
+			$this->render_lookup_form( $profile, $form, __( 'Entry could not be loaded.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
 		}
 
@@ -639,15 +638,18 @@ class GF_SSE_Frontend {
 					}
 				}
 				if ( $missing_sub ) {
-					$errors[] = sprintf( __( '%s is required.', 'gf-self-service-editor' ), $field->label );
+					/* translators: %s: field label */
+					$errors[] = sprintf( __( '%s is required.', 'entrypass-self-service-entry-editor-for-gravity-forms' ), $field->label );
 				}
 			} else {
 				$new_val = trim( (string) rgar( $updated_entry, $fid ) );
 				if ( ! empty( $field->isRequired ) && '' === $new_val ) {
-					$errors[] = sprintf( __( '%s is required.', 'gf-self-service-editor' ), $field->label );
+					/* translators: %s: field label */
+					$errors[] = sprintf( __( '%s is required.', 'entrypass-self-service-entry-editor-for-gravity-forms' ), $field->label );
 				}
 				if ( 'email' === $field->type && '' !== $new_val && ! is_email( $new_val ) ) {
-					$errors[] = sprintf( __( '%s must be a valid email address.', 'gf-self-service-editor' ), $field->label );
+					/* translators: %s: field label */
+					$errors[] = sprintf( __( '%s must be a valid email address.', 'entrypass-self-service-entry-editor-for-gravity-forms' ), $field->label );
 				}
 				if ( (string) $updated_entry[ $fid ] !== (string) rgar( $entry, $fid ) ) {
 					$changed_notes[] = $field->label;
@@ -699,7 +701,7 @@ class GF_SSE_Frontend {
 		<?php if ( '' !== $pdf_url ) : ?>
 			<div class="gf-sse-actions">
 				<a href="<?php echo esc_url( $pdf_url ); ?>" class="gf-sse-btn gf-sse-btn-primary" target="_blank" rel="noopener">
-					<?php esc_html_e( 'Download Updated PDF', 'gf-self-service-editor' ); ?>
+					<?php esc_html_e( 'Download Updated PDF', 'entrypass-self-service-entry-editor-for-gravity-forms' ); ?>
 				</a>
 			</div>
 		<?php endif; ?>
@@ -714,25 +716,35 @@ class GF_SSE_Frontend {
 		$claim = '' !== $token ? get_transient( 'gf_sse_pdf_' . $token ) : false;
 
 		if ( ! is_array( $claim ) || empty( $claim['entry_id'] ) || empty( $claim['pdf_id'] ) ) {
-			wp_die( esc_html__( 'Download link expired or invalid. Please submit your edit again to generate a fresh link.', 'gf-self-service-editor' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Download link expired or invalid. Please submit your edit again to generate a fresh link.', 'entrypass-self-service-entry-editor-for-gravity-forms' ), '', array( 'response' => 403 ) );
 		}
 
 		if ( ! class_exists( 'GPDFAPI' ) ) {
-			wp_die( esc_html__( 'Gravity PDF is not active on this site.', 'gf-self-service-editor' ), '', array( 'response' => 500 ) );
+			wp_die( esc_html__( 'Gravity PDF is not active on this site.', 'entrypass-self-service-entry-editor-for-gravity-forms' ), '', array( 'response' => 500 ) );
 		}
 
 		$pdf_path = GPDFAPI::create_pdf( absint( $claim['entry_id'] ), sanitize_text_field( $claim['pdf_id'] ) );
 		if ( is_wp_error( $pdf_path ) || ! is_string( $pdf_path ) || ! file_exists( $pdf_path ) ) {
-			$msg = is_wp_error( $pdf_path ) ? $pdf_path->get_error_message() : __( 'Could not generate PDF.', 'gf-self-service-editor' );
+			$msg = is_wp_error( $pdf_path ) ? $pdf_path->get_error_message() : __( 'Could not generate PDF.', 'entrypass-self-service-entry-editor-for-gravity-forms' );
 			wp_die( esc_html( $msg ), '', array( 'response' => 500 ) );
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		WP_Filesystem();
+		global $wp_filesystem;
+
+		$pdf_contents = $wp_filesystem ? $wp_filesystem->get_contents( $pdf_path ) : false;
+		if ( false === $pdf_contents ) {
+			wp_die( esc_html__( 'Could not read generated PDF file.', 'entrypass-self-service-entry-editor-for-gravity-forms' ), '', array( 'response' => 500 ) );
 		}
 
 		$filename = basename( $pdf_path );
 		header( 'Content-Type: application/pdf' );
 		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $filename ) . '"' );
-		header( 'Content-Length: ' . filesize( $pdf_path ) );
+		header( 'Content-Length: ' . strlen( $pdf_contents ) );
 		header( 'Cache-Control: private, max-age=0, must-revalidate' );
-		readfile( $pdf_path );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Raw binary PDF stream.
+		echo $pdf_contents;
 		exit;
 	}
 

@@ -8,7 +8,7 @@
  * Author URI:        https://github.com/Numair25
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       gf-self-service-editor
+ * Text Domain:       entrypass-self-service-entry-editor-for-gravity-forms
  * Requires at least: 6.0
  * Requires PHP:      7.4
  */
@@ -49,6 +49,6 @@ function gf_sse_missing_gf_notice() {
 		return;
 	}
 	echo '<div class="notice notice-error"><p>';
-	echo esc_html__( 'GF Self-Service Entry Editor requires Gravity Forms to be installed and active.', 'gf-self-service-editor' );
+	echo esc_html__( 'GF Self-Service Entry Editor requires Gravity Forms to be installed and active.', 'entrypass-self-service-entry-editor-for-gravity-forms' );
 	echo '</p></div>';
 }
