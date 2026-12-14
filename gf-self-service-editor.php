@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       GF Self-Service Entry Editor
+ * Plugin Name:       EntryPass – Self-Service Entry Editor for Gravity Forms
  * Plugin URI:        https://github.com/Numair25/gf-self-service-editor
  * Description:       Allows users to look up their Gravity Forms entry using admin-selected verification fields, preview their submitted data, edit allowed fields (including Chained Selects and Conditional Logic), re-trigger notifications, and optionally download an updated Gravity PDF document. Supports unlimited forms, each with its own shortcode.
  * Version:           1.2.0

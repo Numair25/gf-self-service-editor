@@ -1,4 +1,4 @@
-=== GF Self-Service Entry Editor ===
+=== EntryPass – Self-Service Entry Editor for Gravity Forms ===
 Contributors: numair25
 Tags: gravity forms, entry editor, self service, gravity pdf, frontend edit
 Requires at least: 6.0
@@ -12,7 +12,7 @@ Allow users to look up their Gravity Forms entry via verification fields, previe
 
 == Description ==
 
-**GF Self-Service Entry Editor** lets site administrators expose a secure, multi-step self-service portal for any Gravity Form using a simple shortcode.
+**EntryPass – Self-Service Entry Editor for Gravity Forms** lets site administrators expose a secure, multi-step self-service portal for any Gravity Form using a simple shortcode.
 
 = Key Features =
 * **Unlimited Form Profiles:** Manage profiles under **Forms → Self-Service Edit**, each with its own `[gf_entry_self_edit id="..."]` shortcode.

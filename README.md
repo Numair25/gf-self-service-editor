@@ -1,4 +1,4 @@
-# GF Self-Service Entry Editor
+# EntryPass – Self-Service Entry Editor for Gravity Forms
 
 A lightweight, multi-form WordPress plugin that lets users look up their existing **Gravity Forms** entry using admin-selected verification fields, preview their submitted data, edit allowed fields, re-trigger notifications, and optionally download an updated **Gravity PDF** document.
 
