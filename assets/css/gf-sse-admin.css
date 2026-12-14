@@ -1,0 +1,149 @@
+/* Admin UI for GF Self-Service Entry Editor */
+.gf-sse-admin-wrap {
+	max-width: 1120px;
+}
+
+.gf-sse-admin-wrap h1 {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.gf-sse-admin-wrap .gf-sse-shortcode-banner {
+	background: #ffffff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+	border-radius: 4px;
+	padding: 12px 16px;
+	margin: 16px 0 20px;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.gf-sse-admin-wrap .gf-sse-shortcode-banner code,
+.gf-sse-shortcode-pill {
+	background: #f0f0f1;
+	color: #1d2327;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 4px 8px;
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+.gf-sse-field-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px;
+	max-width: 960px;
+	margin-bottom: 10px;
+}
+
+.gf-sse-field-toolbar .description {
+	margin: 0;
+}
+
+.gf-sse-toolbar-btns {
+	display: flex;
+	gap: 6px;
+}
+
+.gf-sse-checkbox-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+	gap: 10px;
+	background: #f6f7f7;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	padding: 14px;
+	max-width: 960px;
+}
+
+.gf-sse-check-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 10px 12px;
+	background: #ffffff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	line-height: 1.35;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+	box-sizing: border-box;
+}
+
+.gf-sse-check-item:hover {
+	border-color: #8c8f94;
+	background: #f6f7f7;
+}
+
+.gf-sse-check-item:has(input:checked) {
+	border-color: #2271b1;
+	background: #f0f6fc;
+	box-shadow: 0 0 0 1px rgba(34, 113, 177, 0.15);
+}
+
+.gf-sse-check-item input[type="checkbox"] {
+	margin: 2px 0 0;
+	flex-shrink: 0;
+	accent-color: #2271b1;
+}
+
+.gf-sse-check-item span {
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.gf-sse-check-item small {
+	color: #646970;
+	font-size: 11.5px;
+}
+
+.gf-sse-options-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-width: 780px;
+}
+
+.gf-sse-options-stack label {
+	display: block;
+	background: #ffffff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 12px 14px;
+	cursor: pointer;
+}
+
+.gf-sse-options-stack label:has(input:checked) {
+	border-color: #2271b1;
+	background: #f0f6fc;
+}
+
+.gf-sse-options-stack .description {
+	display: block;
+	margin: 4px 0 0 24px;
+}
+
+.gf-sse-badge {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.gf-sse-badge-on {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.gf-sse-badge-off {
+	background: #f0f0f1;
+	color: #646970;
+}
