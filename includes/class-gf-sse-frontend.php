@@ -77,7 +77,9 @@ class GF_SSE_Frontend {
 		}
 		echo '</div>';
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Step routing only; every state-changing handler verifies its own nonce.
 		$step = isset( $_POST['gf_sse_step'] ) ? sanitize_key( $_POST['gf_sse_step'] ) : 'lookup';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Profile ID check for multi-shortcode pages before nonce verification.
 		if ( ! empty( $_POST['gf_sse_profile_id'] ) && absint( $_POST['gf_sse_profile_id'] ) !== absint( $profile['id'] ) ) {
 			$step = 'lookup';
 		}
@@ -88,7 +90,7 @@ class GF_SSE_Frontend {
 			$this->process_enter_edit_step( $profile, $form );
 		} elseif ( 'select_entry' === $step ) {
 			$this->process_select_entry_step( $profile, $form );
-		} elseif ( 'lookup' === $step && 'POST' === $_SERVER['REQUEST_METHOD'] && ! empty( $_POST['gf_sse_lookup_submitted'] ) ) {
+		} elseif ( 'lookup' === $step && isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && ! empty( $_POST['gf_sse_lookup_submitted'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified inside process_lookup_step().
 			$this->process_lookup_step( $profile, $form );
 		} else {
 			$this->render_lookup_form( $profile, $form );
@@ -126,6 +128,7 @@ class GF_SSE_Frontend {
 					}
 					$field      = $fields_by_id[ $fid ];
 					$input_type = $this->html_input_type_for_field( $field->type );
+					// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Repopulates lookup input after validation error inside process_lookup_step().
 					$posted_val = isset( $_POST['gf_sse_match'][ $fid ] ) ? sanitize_text_field( wp_unslash( $_POST['gf_sse_match'][ $fid ] ) ) : '';
 					?>
 					<div class="gf-sse-field">
@@ -167,7 +170,7 @@ class GF_SSE_Frontend {
 			return;
 		}
 
-		$raw_match = isset( $_POST['gf_sse_match'] ) && is_array( $_POST['gf_sse_match'] ) ? wp_unslash( $_POST['gf_sse_match'] ) : array();
+		$raw_match = isset( $_POST['gf_sse_match'] ) && is_array( $_POST['gf_sse_match'] ) ? map_deep( wp_unslash( $_POST['gf_sse_match'] ), 'sanitize_text_field' ) : array();
 		if ( empty( $profile['match_field_ids'] ) ) {
 			$this->render_lookup_form( $profile, $form, __( 'No verification fields are configured for this form.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 			return;
@@ -575,11 +578,11 @@ class GF_SSE_Frontend {
 			return;
 		}
 
-		$raw_fields = isset( $_POST['gf_sse_fields'] ) && is_array( $_POST['gf_sse_fields'] ) ? wp_unslash( $_POST['gf_sse_fields'] ) : array();
+		$raw_fields = isset( $_POST['gf_sse_fields'] ) && is_array( $_POST['gf_sse_fields'] ) ? map_deep( wp_unslash( $_POST['gf_sse_fields'] ), 'sanitize_textarea_field' ) : array();
 		$posted     = array();
 		foreach ( $raw_fields as $k => $v ) {
 			$key            = sanitize_text_field( (string) $k );
-			$posted[ $key ] = is_string( $v ) ? sanitize_textarea_field( $v ) : '';
+			$posted[ $key ] = is_string( $v ) ? $v : '';
 		}
 
 		$updated_entry = $entry;
@@ -712,6 +715,7 @@ class GF_SSE_Frontend {
 	 * Stream the freshly generated Gravity PDF for a signed download token.
 	 */
 	public function handle_pdf_download() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Signed 32-char transient token verified immediately below.
 		$token = isset( $_GET['token'] ) ? sanitize_text_field( wp_unslash( $_GET['token'] ) ) : '';
 		$claim = '' !== $token ? get_transient( 'gf_sse_pdf_' . $token ) : false;
 

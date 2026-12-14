@@ -8,7 +8,7 @@ Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Allow users to look up their Gravity Forms entry via verification fields, preview data, edit allowed fields, re-trigger notifications, and download Gravity PDFs.
+Let users look up their Gravity Forms entry via verification fields, preview data, edit allowed fields, and download Gravity PDFs.
 
 == Description ==
 

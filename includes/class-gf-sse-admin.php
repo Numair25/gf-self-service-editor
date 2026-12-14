@@ -61,6 +61,7 @@ class GF_SSE_Admin {
 	 * @param string $hook Current admin hook.
 	 */
 	public function enqueue_assets( $hook ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page slug check for asset enqueueing.
 		if ( false === strpos( (string) $hook, 'gf_sse_profiles' ) && ( ! isset( $_GET['page'] ) || 'gf_sse_profiles' !== $_GET['page'] ) ) {
 			return;
 		}
@@ -228,7 +229,9 @@ class GF_SSE_Admin {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'entrypass-self-service-entry-editor-for-gravity-forms' ) );
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin view routing.
 		$action = isset( $_GET['action'] ) ? sanitize_key( $_GET['action'] ) : 'list';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin view routing.
 		$id     = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
 
 		echo '<div class="wrap gf-sse-admin-wrap">';
@@ -257,7 +260,7 @@ class GF_SSE_Admin {
 		</a>
 		<hr class="wp-header-end">
 
-		<?php if ( ! empty( $_GET['deleted'] ) ) : ?>
+		<?php if ( ! empty( $_GET['deleted'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin notice flag after redirect. ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Profile deleted.', 'entrypass-self-service-entry-editor-for-gravity-forms' ); ?></p></div>
 		<?php endif; ?>
 
@@ -342,7 +345,7 @@ class GF_SSE_Admin {
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=gf_sse_profiles' ) ); ?>" class="page-title-action"><?php esc_html_e( '← Back to Profiles', 'entrypass-self-service-entry-editor-for-gravity-forms' ); ?></a>
 		</h1>
 
-		<?php if ( ! empty( $_GET['updated'] ) ) : ?>
+		<?php if ( ! empty( $_GET['updated'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin notice flag after redirect. ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Profile saved.', 'entrypass-self-service-entry-editor-for-gravity-forms' ); ?></p></div>
 		<?php endif; ?>
 
